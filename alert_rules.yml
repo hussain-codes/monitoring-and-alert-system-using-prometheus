@@ -1,0 +1,13 @@
+groups:
+  - name: test_alerts
+    rules:
+      - alert: HighTrafficDetected
+        # This triggers if total requests are greater than 10.
+        # Since we are browsing, this will trigger almost immediately.
+        expr: prometheus_http_requests_total > 10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Prometheus is receiving high traffic."
+          description: "Request count is {{ $value }}, which is above 10."
